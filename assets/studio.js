@@ -152,6 +152,15 @@
   }
 
   /* ── provider calls ────────────────────────────────────────── */
+  function normalizeModel(provider, model) {
+    var raw = String(model || '').trim();
+    if (provider !== 'deepseek') return raw;
+    var key = raw.toLowerCase().replace(/[^a-z0-9]+/g, '');
+    if (!key) return raw;
+    if (key.indexOf('flash') !== -1 || key.indexOf('chat') !== -1 || key.indexOf('reasoner') !== -1) return 'deepseek-flash';
+    if (key.indexOf('pro') !== -1) return 'deepseek-v4-pro';
+    return raw;
+  }
   function splitMessages(messages) {
     var system = messages.filter(function (m) { return m.role === 'system'; }).map(function (m) { return m.content; }).join('\n\n');
     var rest = messages.filter(function (m) { return m.role !== 'system'; }).map(function (m) { return { role: m.role, content: m.content }; });
@@ -343,11 +352,11 @@
       keyInput.type = 'password';
       keyToggle.setAttribute('aria-pressed', 'false');
       keyToggle.setAttribute('aria-label', 'show api key');
-      function syncForgetBtn() {
-    if (forgetBtn) forgetBtn.disabled = !Object.keys(state.keys).some(function (k) { return Boolean(state.keys[k]); });
-  }
-  keyToggle.innerHTML = UI.uiIcon('eye');
+      keyToggle.innerHTML = UI.uiIcon('eye');
     }
+  }
+  function syncForgetBtn() {
+    if (forgetBtn) forgetBtn.disabled = !Object.keys(state.keys).some(function (k) { return Boolean(state.keys[k]); });
   }
   keyToggle.innerHTML = UI.uiIcon('eye');
   keyToggle.addEventListener('click', function () {
@@ -623,7 +632,8 @@
 
   async function generate(prompt) {
     var provider = state.provider;
-    var model = modelInput.value.trim();
+    var model = normalizeModel(provider, modelInput.value.trim());
+    if (model !== modelInput.value.trim()) modelInput.value = model;
     var key = keyInput.value.trim();
     var base = baseInput.value.trim();
     state.models[provider] = model;
