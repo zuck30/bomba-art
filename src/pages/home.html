@@ -48,7 +48,10 @@
           <input class="studio-input" id="studio-base" name="base" type="url" autocomplete="off" spellcheck="false" placeholder="http://localhost:11434/v1">
         </label>
 
-        <p class="studio-note" id="key-note">your key is saved only in this browser and sent straight to the provider you choose.</p>
+        <div class="studio-note-row">
+          <p class="studio-note" id="key-note">your key is saved only in this browser and sent straight to the provider you choose.</p>
+          <button class="btn-quiet studio-forget" type="button" id="forget-keys">forget keys</button>
+        </div>
 
         <label class="studio-field studio-prompt-field">
           <span class="control-label" for="studio-prompt">describe the scene</span>
@@ -62,11 +65,6 @@
           <button class="chip" type="button" data-prompt="a delivery rider's phone showing a map route, a helmet and a parcel on a wooden bench">delivery route</button>
           <button class="chip" type="button" data-prompt="a designer's tablet showing a lo-fi wireframe beside a finished mobile app screen and a stylus">wireframe to app</button>
         </div>
-
-        <label class="studio-field">
-          <span class="control-label" for="studio-reference">style reference</span>
-          <select class="studio-select" id="studio-reference"></select>
-        </label>
 
         <div class="studio-actions">
           <button class="btn btn-primary studio-generate" type="submit" id="studio-generate">

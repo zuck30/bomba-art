@@ -4006,3 +4006,20 @@ dialog.dialog[open] {
 .nav-item:hover .nav-ico {
   color: var(--y-blue);
 }
+
+.studio-note-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.studio-note-row .studio-note {
+  margin-top: 0;
+}
+
+.studio-forget {
+  flex-shrink: 0;
+  padding: 6px 9px 5px;
+  font-size: 0.52rem;
+}

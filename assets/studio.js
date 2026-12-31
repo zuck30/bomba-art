@@ -55,7 +55,7 @@
   };
 
   /* ── settings ──────────────────────────────────────────────── */
-  var state = { provider: 'openai', keys: {}, models: {}, baseUrl: '', reference: 'macbook-air' };
+  var state = { provider: 'openai', keys: {}, models: {}, baseUrl: '' };
   try {
     var rawSettings = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
     if (rawSettings && typeof rawSettings === 'object') {
@@ -63,7 +63,6 @@
       if (rawSettings.keys && typeof rawSettings.keys === 'object') state.keys = rawSettings.keys;
       if (rawSettings.models && typeof rawSettings.models === 'object') state.models = rawSettings.models;
       if (typeof rawSettings.baseUrl === 'string') state.baseUrl = rawSettings.baseUrl;
-      if (typeof rawSettings.reference === 'string') state.reference = rawSettings.reference;
     }
   } catch (e) {}
   function saveSettings() {
@@ -92,6 +91,7 @@
   }
 
   /* ── prompt ────────────────────────────────────────────────── */
+  var STYLE_REFERENCE = 'macbook-air';
   function buildSystemPrompt() {
     return [
       'You are bomba art, an illustrator who hand-builds layered flat inline SVG artworks for websites. You answer with ONE complete SVG document and nothing else.',
@@ -117,7 +117,15 @@
       '- Devices show physical detail: bezel, camera dot, chin, stand, base, keyboard key grid, trackpad, ports, cables.',
       '- Center the subject with breathing room inside the 400 x 400 canvas and keep the corners transparent.',
       '- Use simple SVG primitives: rect, circle, ellipse, path, polygon, polyline, line. Use <g> transforms only when they belong to an object.',
-      '- Match the craft level and visual language of the reference artwork, but draw a brand new scene. Never copy the reference composition or its geometry.'
+      '- Match the craft level and visual language of the reference artwork, but draw a brand new scene. Never copy the reference composition or its geometry.',
+      '',
+      'SIGNATURE INGREDIENTS (always use these; the style is fixed, not chosen by the user)',
+      '- Deep teal #07465F: device shells, screen bezels, dark UI panels, ground shadows. Sky #88CBE4: secondary UI bars, highlights, cables. Orange #F47D41: primary action buttons, hot dots, accent cards. Yellow #F1C74F: small highlight dots, chart lines and suns only.',
+      '- Screen ramp: linearGradient from #0B7FA8 at top-left to #07465F at bottom-right. Metal ramp: #EAF2F6 at top to #B4C7D3 at bottom.',
+      '- Every screen UI: top bar with three 2 to 3 unit window dots (orange, yellow, sky), a white translucent header strip at 14 percent opacity, a side panel at 10 to 12 percent white, KPI cards at 16 percent white, rounded text bars at 35 to 70 percent white opacity.',
+      '- Every device: dark teal bezel with inset screen, camera dot, chin, stand, base, white specular top-edge strip at 50 to 65 percent opacity, soft ground ellipse in #07465F at 10 to 12 percent opacity.',
+      '- Metal and white surfaces: #EDF4F7 and #DCE7ED fills with #A9C4D3 strokes at 2 units and #B4C7D3 shadows.',
+      '- Composition: the subject fills about 70 to 85 percent of the canvas width and rests on a horizontal desk line around y=322 to 338 or a clean ground shadow, with transparent corners.'
     ].join('\n');
   }
 
@@ -281,9 +289,9 @@
   var baseField = $('#base-url-field');
   var baseInput = $('#studio-base');
   var keyNote = $('#key-note');
+  var forgetBtn = $('#forget-keys');
   var promptInput = $('#studio-prompt');
   var chips = $('#prompt-chips');
-  var referenceSelect = $('#studio-reference');
   var generateBtn = $('#studio-generate');
   var cancelBtn = $('#studio-cancel');
   var statusEl = $('#studio-status');
@@ -330,6 +338,7 @@
     baseField.hidden = !cfg.needsBase;
     baseInput.value = state.baseUrl || '';
     keyNote.textContent = cfg.note;
+    if (forgetBtn) forgetBtn.disabled = !Object.keys(state.keys).some(function (k) { return Boolean(state.keys[k]); });
     if (resetKeyVisibility) {
       keyInput.type = 'password';
       keyToggle.setAttribute('aria-pressed', 'false');
@@ -364,28 +373,20 @@
   keyInput.addEventListener('input', function () {
     state.keys[state.provider] = keyInput.value.trim();
     saveSettings();
+    syncProviderUI(false);
   });
   baseInput.addEventListener('input', function () {
     state.baseUrl = baseInput.value.trim();
     saveSettings();
   });
 
-  /* ── reference select ──────────────────────────────────────── */
-  (function initReference() {
-    var names = ART_DATA.artworks.map(function (a) { return a.name; });
-    if (state.reference !== '' && names.indexOf(state.reference) === -1) {
-      state.reference = names.indexOf('macbook-air') !== -1 ? 'macbook-air' : (names[0] || '');
-    }
-    var options = '<option value="">none — rules only</option>' + ART_DATA.artworks.map(function (art) {
-      return '<option value="' + esc(art.name) + '">' + esc(art.title) + '</option>';
-    }).join('');
-    referenceSelect.innerHTML = options;
-    referenceSelect.value = state.reference;
-    referenceSelect.addEventListener('change', function () {
-      state.reference = referenceSelect.value;
-      saveSettings();
-    });
-  })();
+  /* ── forget saved keys ─────────────────────────────────────── */
+  if (forgetBtn) forgetBtn.addEventListener('click', function () {
+    state.keys = {};
+    saveSettings();
+    syncProviderUI(true);
+    UI.toast('saved api keys forgotten');
+  });
 
   /* ── prompt helpers ────────────────────────────────────────── */
   if (chips) chips.addEventListener('click', function (e) {
@@ -571,7 +572,6 @@
     keyInput.disabled = on;
     baseInput.disabled = on;
     promptInput.disabled = on;
-    referenceSelect.disabled = on;
     if (on) {
       clearErrors();
       cancelBtn.textContent = 'cancel';
@@ -617,7 +617,7 @@
     if (provider === 'custom') state.baseUrl = base;
     saveSettings();
 
-    var reference = state.reference ? UI.artByName.get(state.reference) : null;
+    var reference = UI.artByName.get(STYLE_REFERENCE) || ART_DATA.artworks[0] || null;
     var messages = [
       { role: 'system', content: buildSystemPrompt() },
       { role: 'user', content: buildUserMessage(prompt, reference) }
