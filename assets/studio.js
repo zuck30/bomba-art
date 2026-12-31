@@ -338,12 +338,15 @@
     baseField.hidden = !cfg.needsBase;
     baseInput.value = state.baseUrl || '';
     keyNote.textContent = cfg.note;
-    if (forgetBtn) forgetBtn.disabled = !Object.keys(state.keys).some(function (k) { return Boolean(state.keys[k]); });
+    syncForgetBtn();
     if (resetKeyVisibility) {
       keyInput.type = 'password';
       keyToggle.setAttribute('aria-pressed', 'false');
       keyToggle.setAttribute('aria-label', 'show api key');
-      keyToggle.innerHTML = UI.uiIcon('eye');
+      function syncForgetBtn() {
+    if (forgetBtn) forgetBtn.disabled = !Object.keys(state.keys).some(function (k) { return Boolean(state.keys[k]); });
+  }
+  keyToggle.innerHTML = UI.uiIcon('eye');
     }
   }
   keyToggle.innerHTML = UI.uiIcon('eye');
@@ -373,7 +376,7 @@
   keyInput.addEventListener('input', function () {
     state.keys[state.provider] = keyInput.value.trim();
     saveSettings();
-    syncProviderUI(false);
+    syncForgetBtn();
   });
   baseInput.addEventListener('input', function () {
     state.baseUrl = baseInput.value.trim();
