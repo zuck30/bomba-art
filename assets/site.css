@@ -4023,3 +4023,11 @@ dialog.dialog[open] {
   padding: 6px 9px 5px;
   font-size: 0.52rem;
 }
+
+/* keep the current page nav word in the same ink as its neighbours */
+.nav-item[aria-current='page'] {
+  color: var(--nav-ink);
+}
+.nav-item[aria-current='page']:hover {
+  color: var(--y-blue);
+}
