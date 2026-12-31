@@ -306,6 +306,7 @@
   var codeEl = $('#studio-code');
   var copyBtn = $('#studio-copy');
   var downloadBtn = $('#studio-download');
+  var downloadPngBtn = $('#studio-download-png');
   var formatTabs = $$('[data-result-format]');
   var historyWrap = $('#studio-history');
   var historyGrid = $('#studio-history-grid');
@@ -478,6 +479,18 @@
     if (!current) return;
     SVG.downloadSvg(current.svg, SVG.slugify(current.title) + '.svg');
     UI.toast('downloaded ' + SVG.slugify(current.title) + '.svg');
+  });
+  if (downloadPngBtn) downloadPngBtn.addEventListener('click', function () {
+    if (!current) return;
+    var slug = SVG.slugify(current.title);
+    downloadPngBtn.disabled = true;
+    SVG.downloadPng(current.svg, slug + '.png', 1200).then(function () {
+      UI.toast('downloaded ' + slug + '.png · transparent background');
+    }, function (err) {
+      UI.toast('png download failed' + (err && err.message ? ': ' + err.message : ''));
+    }).then(function () {
+      downloadPngBtn.disabled = false;
+    });
   });
 
   /* ── history rendering ─────────────────────────────────────── */

@@ -234,6 +234,54 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
 
+  function svgWithSize(svg, size) {
+    var open = String(svg).match(/<svg\b[^>]*>/i);
+    if (!open) return svg;
+    var tag = open[0];
+    var clean = tag.replace(/\s(?:width|height)\s*=\s*["'][^"']*["']/gi, '').replace(/\s*>$/, '>');
+    var sized = clean.slice(0, -1).replace(/\s+$/, '') + ' width="' + size + '" height="' + size + '">';
+    return svg.replace(tag, sized);
+  }
+
+  function svgToPngBlob(svg, size) {
+    size = size || 1200;
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          var ctx = canvas.getContext('2d');
+          // leave the canvas transparent; the svg has no background rect
+          ctx.clearRect(0, 0, size, size);
+          ctx.drawImage(img, 0, 0, size, size);
+          canvas.toBlob(function (blob) {
+            if (!blob) { reject(new Error('could not encode png')); return; }
+            resolve(blob);
+          }, 'image/png');
+        } catch (e) {
+          reject(e);
+        }
+      };
+      img.onerror = function () { reject(new Error('could not render svg as png')); };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgWithSize(svg, size));
+    });
+  }
+
+  function downloadPng(svg, filename, size) {
+    return svgToPngBlob(svg, size).then(function (blob) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename || 'bomba-artwork.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    });
+  }
+
   global.BombaSvg = {
     extractSvg: extractSvg,
     sanitizeSvg: sanitizeSvg,
@@ -241,8 +289,11 @@
     scopeIds: scopeIds,
     svgToJsx: svgToJsx,
     svgToHtml: svgToHtml,
+    svgWithSize: svgWithSize,
+    svgToPngBlob: svgToPngBlob,
     titleFromPrompt: titleFromPrompt,
     slugify: slugify,
-    downloadSvg: downloadSvg
+    downloadSvg: downloadSvg,
+    downloadPng: downloadPng
   };
 })(typeof window !== 'undefined' ? window : globalThis);

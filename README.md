@@ -13,7 +13,7 @@ Bomba Art is its own project, separate from `bomba-icons`. No login, no backend,
 
 ## What is here
 
-- **Studio** at `/`: pick a provider, paste your API key, write a scene brief, and generate. The Bomba style recipe and a fixed reference artwork are included automatically, and a forget keys button clears every saved key from the browser. Results are sanitized, checked against the Bomba rules, repaired up to two times by the model when a check fails, and can be copied as `svg`, `html` or `jsx` or downloaded as a file.
+- **Studio** at `/`: pick a provider, paste your API key, write a scene brief, and generate. The Bomba style recipe and a fixed reference artwork are included automatically, and a forget keys button clears every saved key from the browser. Results are sanitized, checked against the Bomba rules, repaired up to two times by the model when a check fails, and can be copied as `svg`, `html` or `jsx`, downloaded as `.svg`, or downloaded as a transparent-background `.png`.
 - **Gallery** at `/gallery/`: all shipped artworks in a searchable grid with paper, night and sky preview surfaces. Each artwork has a detail page with copy, download, source and previous/next links.
 - **Recent generations**: the last 12 results are kept in your browser's local storage so you can reopen them without spending another request.
 
