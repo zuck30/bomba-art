@@ -3998,3 +3998,11 @@ dialog.dialog[open] {
 .studio-preview-head {
   justify-content: flex-end;
 }
+
+/* keep nav icons in the same ink as their neighbours, including the current page */
+.nav-item[aria-current='page'] .nav-ico {
+  color: var(--nav-ink);
+}
+.nav-item:hover .nav-ico {
+  color: var(--y-blue);
+}
