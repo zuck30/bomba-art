@@ -39,8 +39,8 @@
     },
     deepseek: {
       label: 'deepseek',
-      models: ['deepseek-chat', 'deepseek-reasoner'],
-      defaultModel: 'deepseek-chat',
+      models: ['deepseek-flash', 'deepseek-v4-pro'],
+      defaultModel: 'deepseek-flash',
       keyPlaceholder: 'sk-...',
       note: 'your key is saved only in this browser and sent straight to deepseek.'
     },
