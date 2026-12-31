@@ -1,0 +1,186 @@
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <div class="hero-photo" aria-hidden="true">
+    <img class="hero-photo-img" src="{{base}}assets/images/hero-1.webp" alt="" width="1600" height="914" fetchpriority="high" decoding="async">
+  </div>
+  <h1 id="hero-title" class="hero-title">bomba art</h1>
+  <h2 class="hero-headline">describe a scene, get an <span class="highlight">inline svg</span></h2>
+  <p class="hero-subtitle" aria-label="layered 400 by 400 transparent svg scenes. bring your own ai api key, describe the scene you need, and take the artwork into any website.">
+    <span aria-hidden="true">layered 400 × 400 transparent svg scenes. bring your own ai api key, describe the scene you need, and take the artwork into any website.</span>
+    <span class="hero-typed-row" aria-hidden="true"><span id="hero-typed">describe a scene, get an inline svg.</span></span>
+  </p>
+  <div class="hero-buttons">
+    <a href="#studio" class="btn btn-primary">open studio<span class="btn-arrow" aria-hidden="true"></span></a>
+    <a href="{{base}}gallery/" class="btn btn-outline">browse gallery<span class="btn-arrow" aria-hidden="true"></span></a>
+  </div>
+</section>
+
+<section class="section" id="studio" aria-labelledby="studio-title">
+  <div class="wrapper">
+    <header class="section-header">
+      <h2 class="section-title" id="studio-title">studio</h2>
+    </header>
+    <p class="section-lede">no account, no server. set your own ai api key, describe the scene, and the model draws a bomba-style svg that is checked before it reaches your clipboard.</p>
+
+    <div class="studio-grid">
+      <form class="studio-panel" id="studio-form" novalidate>
+        <div class="studio-field">
+          <span class="control-label" id="provider-label">ai provider</span>
+          <div class="pill-group studio-providers" id="provider-switch" role="group" aria-labelledby="provider-label"></div>
+        </div>
+
+        <div class="studio-fields-grid">
+          <label class="studio-field">
+            <span class="control-label" for="studio-model">model</span>
+            <input class="studio-input" id="studio-model" name="model" type="text" list="studio-model-list" autocomplete="off" spellcheck="false" placeholder="gpt-4.1">
+            <datalist id="studio-model-list"></datalist>
+          </label>
+          <label class="studio-field">
+            <span class="control-label" for="studio-key">api key</span>
+            <span class="studio-key-wrap">
+              <input class="studio-input" id="studio-key" name="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-...">
+              <button class="icon-btn studio-key-toggle" type="button" id="key-toggle" aria-label="show api key" aria-pressed="false"></button>
+            </span>
+          </label>
+        </div>
+
+        <label class="studio-field" id="base-url-field" hidden>
+          <span class="control-label" for="studio-base">base url</span>
+          <input class="studio-input" id="studio-base" name="base" type="url" autocomplete="off" spellcheck="false" placeholder="http://localhost:11434/v1">
+        </label>
+
+        <p class="studio-note" id="key-note">your key is saved only in this browser and sent straight to the provider you choose.</p>
+
+        <label class="studio-field studio-prompt-field">
+          <span class="control-label" for="studio-prompt">describe the scene</span>
+          <textarea class="studio-textarea" id="studio-prompt" rows="4" placeholder="a bookstore counter with a tablet showing a reading app, a stack of books and a warm lamp" spellcheck="false"></textarea>
+        </label>
+
+        <div class="studio-chips" id="prompt-chips" aria-label="sample scenes">
+          <button class="chip" type="button" data-prompt="a cozy bookstore counter with a tablet showing a reading app, a stack of books and a warm lamp">bookstore counter</button>
+          <button class="chip" type="button" data-prompt="a doctor's desk with a tablet showing a heart-rate chart, a stethoscope and a small plant">clinic desk</button>
+          <button class="chip" type="button" data-prompt="a market stall with a phone showing a mobile money payment, crates of tomatoes and a hanging scale">market stall</button>
+          <button class="chip" type="button" data-prompt="a delivery rider's phone showing a map route, a helmet and a parcel on a wooden bench">delivery route</button>
+          <button class="chip" type="button" data-prompt="a designer's tablet showing a lo-fi wireframe beside a finished mobile app screen and a stylus">wireframe to app</button>
+        </div>
+
+        <label class="studio-field">
+          <span class="control-label" for="studio-reference">style reference</span>
+          <select class="studio-select" id="studio-reference"></select>
+        </label>
+
+        <div class="studio-actions">
+          <button class="btn btn-primary studio-generate" type="submit" id="studio-generate">
+            <span data-ui-icon="sparkles" aria-hidden="true"></span>
+            <span>generate artwork</span>
+          </button>
+          <button class="btn btn-outline" type="button" id="studio-cancel" hidden>cancel</button>
+        </div>
+
+        <p class="studio-status" id="studio-status" role="status" aria-live="polite">ready when you are.</p>
+        <div class="studio-errors" id="studio-errors" hidden></div>
+      </form>
+
+      <div class="studio-output">
+        <div class="studio-preview-head">
+          <span class="control-label">preview</span>
+          <div class="pill-group" id="studio-surface-switch" role="group" aria-label="preview surface">
+            <button type="button" data-surface="night" aria-pressed="true">night</button>
+            <button type="button" data-surface="paper" aria-pressed="false">paper</button>
+            <button type="button" data-surface="sky" aria-pressed="false">sky</button>
+          </div>
+        </div>
+        <div class="art-preview studio-preview" id="studio-preview" data-surface="night">
+          <div class="art-mount" id="studio-preview-mount"></div>
+        </div>
+        <p class="studio-caption" id="studio-caption">sample scene · design system</p>
+
+        <div class="studio-result" id="studio-result" hidden>
+          <div class="studio-result-head">
+            <h3 id="studio-result-title">untitled scene</h3>
+            <span class="studio-result-meta" id="studio-result-meta"></span>
+          </div>
+          <p class="studio-result-prompt" id="studio-result-prompt"></p>
+          <div class="studio-checks" id="studio-checks"></div>
+          <div class="studio-code-head">
+            <div class="tabs" role="tablist" aria-label="output format">
+              <button class="tab" type="button" role="tab" data-result-format="svg" aria-selected="true">svg</button>
+              <button class="tab" type="button" role="tab" data-result-format="html" aria-selected="false">html</button>
+              <button class="tab" type="button" role="tab" data-result-format="jsx" aria-selected="false">jsx</button>
+            </div>
+          </div>
+          <pre class="dlg-code studio-code" tabindex="0" aria-label="generated artwork code"><code id="studio-code"></code></pre>
+          <div class="dlg-actions studio-result-actions">
+            <button class="btn btn-primary" type="button" id="studio-copy"></button>
+            <button class="btn btn-outline" type="button" id="studio-download">download .svg</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="studio-history" id="studio-history" hidden>
+      <div class="studio-history-head">
+        <span class="control-label">recent generations</span>
+        <button class="btn-quiet" type="button" id="clear-history">clear all</button>
+      </div>
+      <div class="art-grid studio-history-grid" id="studio-history-grid"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="shipped" aria-labelledby="shipped-title">
+  <div class="wrapper">
+    <header class="section-header">
+      <h2 class="section-title" id="shipped-title">shipped artworks</h2>
+    </header>
+    <p class="section-lede">hand-built examples of the look: flat layered scenes, one palette, transparent canvas, inline svg. open any of them to copy the source or use them as a reference in the studio.</p>
+    <div class="art-grid" id="home-art-grid" data-surface="night"></div>
+    <div class="section-cta">
+      <a class="btn btn-outline" href="{{base}}gallery/">all artworks<span class="btn-arrow" aria-hidden="true"></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="usage" aria-labelledby="usage-title">
+  <div class="wrapper">
+    <header class="section-header">
+      <h2 class="section-title" id="usage-title">usage</h2>
+    </header>
+    <p class="section-lede">standalone svg files with no runtime. inline them, reference them, or drop the generated markup into any front end.</p>
+
+    <div class="usage-grid">
+      <div class="usage-notes">
+        <ol class="steps">
+          <li>
+            <div>
+              <h3>bring your own key</h3>
+              <p>pick a provider in the studio and paste your api key. it stays in this browser's local storage and is sent only to that provider. nothing touches a bomba server because there isn't one.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>describe the scene</h3>
+              <p>say what you need on screen: a device, a counter, a person, the ui inside the display. pick a shipped artwork as the style reference if you want the model to match its weight and detail.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>copy and embed</h3>
+              <p>every result is checked for the bomba rules: 400 × 400 viewBox, transparent canvas, at least twenty shapes, a stroked detail, and no filters, rasters or remote assets. copy svg, html or jsx.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="usage-panel">
+        <div class="usage-panel-head">
+          <div class="code-tabs" role="tablist" aria-label="embed examples">
+            <button class="code-tab" type="button" role="tab" data-usage-tab="html" aria-selected="true">html</button>
+            <button class="code-tab" type="button" role="tab" data-usage-tab="jsx" aria-selected="false">jsx</button>
+          </div>
+          <button class="code-copy" type="button" id="usage-copy"></button>
+        </div>
+        <pre class="usage-code" tabindex="0"><code data-usage-panel="html"></code><code data-usage-panel="jsx" hidden></code></pre>
+      </div>
+    </div>
+  </div>
+</section>

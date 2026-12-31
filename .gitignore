@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# dependencies
+node_modules/
+
+# generated site
+dist/
+
+# logs and temp files
+*.log
+*.tmp

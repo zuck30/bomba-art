@@ -1,0 +1,13 @@
+{
+  "name": "bomba-art",
+  "version": "1.0.0",
+  "description": "layered inline svg artworks with an ai studio that generates new scenes from your own api key.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check-svg.mjs",
+    "verify": "npm run build && npm run check",
+    "dev": "node scripts/serve.mjs"
+  }
+}
