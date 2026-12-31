@@ -130,7 +130,7 @@
   var artClear = $('#art-clear');
   var artEmpty = $('#art-empty');
   var artState = { query: '' };
-  var gallerySurface = 'night';
+  var gallerySurface = 'sky';
   try {
     var storedSurface = localStorage.getItem('bomba-art-surface');
     if (['paper', 'night', 'sky'].indexOf(storedSurface) !== -1) gallerySurface = storedSurface;
@@ -232,7 +232,7 @@
   var artDownload = $('#dlg-art-download');
   var artPrevBtn = $('#dlg-art-prev');
   var artNextBtn = $('#dlg-art-next');
-  var artDetail = { name: null, surface: 'night' };
+  var artDetail = { name: null, surface: 'sky' };
 
   var ART_SURFACES = [
     { id: 'night', label: 'night', color: '#0E222C' },
