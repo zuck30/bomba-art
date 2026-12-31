@@ -4,7 +4,7 @@
 
 # Bomba Art
 
-[![artworks](https://img.shields.io/badge/artworks-23-161616)](sources/artworks.json)
+[![artworks](https://img.shields.io/badge/artworks-18-161616)](sources/artworks.json)
 [![license](https://img.shields.io/badge/license-mit-black)](LICENSE)
 
 Layered 400 × 400 inline SVG artworks in the Bomba style, plus a static web studio where you bring your own AI API key, describe a scene, and get a checked SVG back for your website.

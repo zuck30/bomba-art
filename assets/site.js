@@ -213,7 +213,7 @@
   });
 
   if (homeGrid) {
-    var featured = ['analytics-desk', 'wireframe-to-ui', 'credit-cards', 'iphone-18', 'macbook-air', 'design-system'];
+    var featured = ['analytics-desk', 'terminal-desk', 'credit-cards', 'iphone-18', 'macbook-air', 'design-system'];
     var picks = featured.map(function (n) { return artByName.get(n); }).filter(Boolean);
     if (picks.length < 6) {
       ART_DATA.artworks.forEach(function (a) { if (picks.length < 6 && picks.indexOf(a) === -1) picks.push(a); });
