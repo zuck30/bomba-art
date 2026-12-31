@@ -24,7 +24,7 @@ Bomba Art is its own project, separate from `bomba-icons`. No login, no backend,
 | `openai` | `api.openai.com/v1/chat/completions` | `gpt-4.1`, `gpt-4o`, `gpt-4.1-mini`, `o4-mini` or any model on your account |
 | `anthropic` | `api.anthropic.com/v1/messages` | `claude-sonnet-4-5`, `claude-opus-4-5`, `claude-haiku-4-5` or any model on your account |
 | `gemini` | `generativelanguage.googleapis.com/v1beta` | `gemini-2.5-pro`, `gemini-2.5-flash`, `gemini-2.0-flash` |
-| `openrouter` | `openrouter.ai/api/v1/chat/completions` | any OpenRouter model ID such as `anthropic/claude-sonnet-4.5` |
+| `deepseek` | `api.deepseek.com/chat/completions` | `deepseek-chat`, `deepseek-reasoner` or any model on your account |
 | `custom` | your own base URL + `/chat/completions` | any OpenAI-compatible server: Ollama, LM Studio, vLLM or a gateway |
 
 The model field is a free text input with suggestions, so new model names work without a code change.

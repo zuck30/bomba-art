@@ -37,12 +37,12 @@
       keyPlaceholder: 'AIza...',
       note: 'your key is saved only in this browser and sent straight to google ai studio.'
     },
-    openrouter: {
-      label: 'openrouter',
-      models: ['anthropic/claude-sonnet-4.5', 'openai/gpt-4.1', 'google/gemini-2.5-flash', 'openai/gpt-4o-mini', 'meta-llama/llama-3.3-70b-instruct'],
-      defaultModel: 'anthropic/claude-sonnet-4.5',
-      keyPlaceholder: 'sk-or-...',
-      note: 'your key is saved only in this browser and sent straight to openrouter.'
+    deepseek: {
+      label: 'deepseek',
+      models: ['deepseek-chat', 'deepseek-reasoner'],
+      defaultModel: 'deepseek-chat',
+      keyPlaceholder: 'sk-...',
+      note: 'your key is saved only in this browser and sent straight to deepseek.'
     },
     custom: {
       label: 'custom',
@@ -238,21 +238,17 @@
       });
     }
 
-    // openai, openrouter and custom openai-compatible endpoints
+    // openai, deepseek and custom openai-compatible endpoints
     var endpoint;
     if (provider === 'custom') {
       endpoint = String(baseUrl || '').trim().replace(/\/+$/, '') + '/chat/completions';
-    } else if (provider === 'openrouter') {
-      endpoint = 'https://openrouter.ai/api/v1/chat/completions';
+    } else if (provider === 'deepseek') {
+      endpoint = 'https://api.deepseek.com/chat/completions';
     } else {
       endpoint = 'https://api.openai.com/v1/chat/completions';
     }
     var headers = { 'content-type': 'application/json' };
     if (key) headers.Authorization = 'Bearer ' + key;
-    if (provider === 'openrouter') {
-      headers['X-Title'] = 'bomba art';
-      if (location.origin && location.origin !== 'null') headers['HTTP-Referer'] = location.origin;
-    }
     return fetch(endpoint, {
       method: 'POST',
       signal: signal,
