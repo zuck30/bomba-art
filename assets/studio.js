@@ -294,7 +294,6 @@
   var errorsEl = $('#studio-errors');
   var preview = $('#studio-preview');
   var previewMount = $('#studio-preview-mount');
-  var captionEl = $('#studio-caption');
   var surfaceSwitch = $('#studio-surface-switch');
   var resultBox = $('#studio-result');
   var resultTitle = $('#studio-result-title');
@@ -415,7 +414,6 @@
     var sample = UI.artByName.get('design-system') || UI.artByName.get('analytics-desk') || ART_DATA.artworks[0];
     if (!sample) return;
     previewMount.innerHTML = SVG.scopeIds(sample.svg, 'sample');
-    captionEl.textContent = sample.title;
   })();
 
   /* ── result rendering ──────────────────────────────────────── */
@@ -461,7 +459,6 @@
     renderChecks(v);
     renderResultCode();
     previewMount.innerHTML = SVG.scopeIds(current.svg, 'gen-' + current.id);
-    captionEl.textContent = 'generated scene · ' + current.title;
   }
   if (formatTabs.length) formatTabs.forEach(function (tab) {
     tab.addEventListener('click', function () {

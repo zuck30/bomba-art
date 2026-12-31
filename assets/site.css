@@ -3976,3 +3976,25 @@ dialog.dialog[open] {
   .studio-history-grid { grid-template-columns: 1fr; }
   .studio-providers button { flex: 1 1 auto; }
 }
+
+/* ── borderless studio + preview surfaces ─────────────────────── */
+.studio-panel,
+.studio-result,
+.studio-preview,
+.art-preview,
+.preview-controls {
+  border: 0;
+  box-shadow: none;
+}
+
+[data-theme='light'] .studio-panel,
+[data-theme='light'] .studio-result,
+[data-theme='light'] .art-preview,
+[data-theme='light'] .preview-controls {
+  border: 0;
+  box-shadow: none;
+}
+
+.studio-preview-head {
+  justify-content: flex-end;
+}
