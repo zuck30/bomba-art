@@ -415,7 +415,7 @@
     var sample = UI.artByName.get('design-system') || UI.artByName.get('analytics-desk') || ART_DATA.artworks[0];
     if (!sample) return;
     previewMount.innerHTML = SVG.scopeIds(sample.svg, 'sample');
-    captionEl.textContent = 'sample scene · ' + sample.title;
+    captionEl.textContent = sample.title;
   })();
 
   /* ── result rendering ──────────────────────────────────────── */
