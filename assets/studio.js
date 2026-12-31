@@ -301,7 +301,6 @@
   var surfaceSwitch = $('#studio-surface-switch');
   var resultBox = $('#studio-result');
   var resultTitle = $('#studio-result-title');
-  var resultMeta = $('#studio-result-meta');
   var resultPrompt = $('#studio-result-prompt');
   var checksEl = $('#studio-checks');
   var codeEl = $('#studio-code');
@@ -454,7 +453,6 @@
     var v = currentValidation || { ok: true, errors: [], warnings: [], stats: current.stats || {} };
     resultBox.hidden = false;
     resultTitle.textContent = current.title;
-    resultMeta.textContent = current.provider + ' · ' + current.model;
     resultPrompt.textContent = current.prompt;
     renderChecks(v);
     renderResultCode();
